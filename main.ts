@@ -26,6 +26,9 @@ function main(): void {
   if (text !== ENTRY) {
     throw new Error("entry must not have leading/trailing whitespace");
   }
+  if (text.includes("\n")) {
+    throw new Error("entry must be a single line");
+  }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "entry.txt"), text, "utf8");
